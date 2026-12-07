@@ -43,7 +43,7 @@ ranges:                          # length ~360
 * Open also RViz visualisation to explore available sensors (e.g., (depth) camera, LiDAR, IMU) in detail and make the robot move (teleop) and observe the output of the different sensors.
     * Hint: Add the above topics to Rviz either by topic or by adding following displays and setting topics: `LaserScan`, `Image`, `TF`, `RobotModel`. Confirm the `fixed frame` in RViz is set to `odom`.
 
-<img src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/sensors.png" width="800">
+<img src="images/sensors.png" width="800">
 
 * Determine the maximum range at which the proximity sensors on your robot can detect an object. Is there also a minimum range or can objects be detected even if they are placed in direct contact with the sensor?
    * Hint: Write a Python node in your ``Week4_lab`` package to subscribe to the `/scan` topic and print the distance to the nearest and furthest obstacle in meters. You can make the robot move using keyboard teleop.
@@ -55,7 +55,7 @@ ranges:                          # length ~360
 sudo apt update && sudo apt install ros-humble-rqt-tf-tree
 ```
 
-![LIMO frames](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/frames.png)
+![LIMO frames](images/frames.png)
 
 * Work out to display the position of the robot's laser (which frame does it have?) in global (`/odom`) coordinates you may either implement Python code following the [TranformListener example](https://docs.ros.org/en/humble/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Listener-Py.html) or the given [tf_listener.py](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/example_codes/tf_listener.py), or figure out how to use a command-line tool: `ros2 run tf2_ros tf2_echo`. 
 Here we give an exmaple based on the command-line tool:
@@ -81,7 +81,7 @@ Watch x, y and yaw change as you move while z stays put. That's your ground trut
 
 
 * TF lets you transform a point measured in one frame to another. Here, we take the closest laser point (in `laser_link`) and transform it into `odom`, then publish a marker in `odom` frame. In order to that you will complete the Python node provided and your code would go in part of the file [closest_lidar_point.py](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/example_codes/closest_lidar_point.py) where it says `START WRITING YOUR CODE HERE`. Some useful pointers:
-<img src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/laser_ranges.png" width="400">
+<img src="images/laser_ranges.png" width="400">
 
    * `LaserScan.ranges[i]` or the points in the [LaserScan](http://docs.ros.org/melodic/api/sensor_msgs/html/msg/LaserScan.html) message are stored in polar coordinates in a compressed way to save space. You'll need to loop through the ranges array, calculating the angle for that specific point using the equation:
 * `closest_angle = msg.angle_min + (index of closest_range * msg.angle_increment)`
@@ -93,7 +93,7 @@ Watch x, y and yaw change as you move while z stays put. That's your ground trut
 
 Then the code store these x, y and z in [PointStamped](https://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/PointStamped.html) message to transform (convert) that point from the scan frame (e.g., `laser_link`) into `odom`, and publish it as [Marker](https://docs.ros.org/en/noetic/api/visualization_msgs/html/msg/Marker.html) message.
 * You can visualise the in RViz either by adding a Marker display and subscribing to `/closest_scan_pose` or by adding a topic.
-<img src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/nearest_laser.png" width="800">
+<img src="images/nearest_laser.png" width="800">
 
 ### 3. Safely stop behavior
 The idea behind the **task3** and **task4** can be seen [task 3 and 4](https://bzhai.github.io/KV6022_2026_limo_ros2/index.html)

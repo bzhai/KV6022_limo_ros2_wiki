@@ -3,7 +3,7 @@
 The challenge theme is to build an autonomous mobile robot software system for a LIMO robot to survey driving area, detect, localise, and quantify road defects (e.g., potholes), and present results on a map.
 
 <p align="center">
-<img width="800" height="480" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/assessment.png" />
+<img width="800" height="480" alt="image" src="images/assessment.png" />
 </p>
 
 

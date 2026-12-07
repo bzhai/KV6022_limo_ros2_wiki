@@ -181,7 +181,7 @@ rviz2
 ```
 * Make sure that the **Nav2 Goal** toolbar is added or visible at the top of RViz. If not, we can add it under the `+` sign. 
 <p align="center">
-<img width="660" height="220" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/nav2_goal.png" />
+<img width="660" height="220" alt="image" src="images/nav2_goal.png" />
 </p>
 
 * For the map, please make sure the topic is **/global_costmap/costmap** and also the **Color Scheme** should be `costmap`
@@ -190,7 +190,7 @@ rviz2
 * Then switch Nav2 into Waypoint Following Mode via the **Navigation 2 panel**. This helpful Rviz tool that comes with **nav2** package (Panels->Add New Panel->nav2_rviz_plugins->Navigation2). 
 
 <p align="center">
-<img width="660" height="500" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/waypoint_mode.png" />
+<img width="660" height="500" alt="image" src="images/waypoint_mode.png" />
 </p>
 
 * To visualise waypoints, add a `MarkerArray` display in Rviz by Add → By topic → select `/waypoints` as a `MarkerArray` display. Then expand your MarkerArray display and check its topic is `/waypoints` and that the display is enabled.
@@ -198,20 +198,20 @@ rviz2
 
 
 <p align="center">
-<img width="400" height="600" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/waypoints_marker.png" />
+<img width="400" height="600" alt="image" src="images/waypoints_marker.png" />
 </p>
 
 * Using the `Nav2 Goal` in the top toolbar or waypoint tool,  Click and hold in a clear corridor, drag to set the robot’s desired heading, then release to define a list of waypoints: 
 
 <p align="center">
-<img width="600" height="600" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/waypoints_locations.png" />
+<img width="600" height="600" alt="image" src="images/waypoints_locations.png" />
 </p>
 
 * Once the markers appear, click Start Waypoint Following. This sends the route and starts robot movement.
 * And when we are done with the waypoints we can start the waypoint navigation via the Nav2 panel in Rviz by clicking `Start Waypoint Following` button. The robot should drive through each waypoint in order:  
 
 <p align="center">
-<img width="700" height="500" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/waypoints_following.png" />
+<img width="700" height="500" alt="image" src="images/waypoints_following.png" />
 </p>
 
 ###  Task 2 - Custom Waypoints via Python (Simple Commander API)
@@ -428,7 +428,7 @@ ros2 launch limo_navigation limo_navigation.launch.py
 * If everything was set correctly exploration will start immediately after node initialization. Exploration will finish when whole area is discovered. An example result might look like this:
 
 <p align="center">
-<img width="512" height="250" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/exploration.gif" />
+<img width="512" height="250" alt="image" src="images/exploration.gif" />
 </p>
 
 The exploration node will identify the boundaries of the know surrounding and will navigate the robot until it finds all the physical boundaries of the environment. 
@@ -436,7 +436,7 @@ The exploration node will identify the boundaries of the know surrounding and wi
 * We can take a look on the `rqt_graph` of the simulation, but we'll see it's quite big! We can find the `explore_node` and we can see that it subscribes to the `/map` and to the `action status and feedback` of the navigation stack. 
 
 <p align="center">
-<img width="1200" height="800" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/rosgraph_exploration.png" />
+<img width="1200" height="800" alt="image" src="images/rosgraph_exploration.png" />
 </p>
 
 ### Summary

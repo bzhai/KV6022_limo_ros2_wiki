@@ -175,13 +175,13 @@ ros2 launch limo_localisation limo_slam.launch.py
 * Initializing a node can take a while, so you may need to wait few second until you see generated map. Starting state should be similar to below picture:
 
 <p align="center">
-<img width="800" height="400" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/slam_start.png" />
+<img width="800" height="400" alt="image" src="images/slam_start.png" />
 </p>
 
 * Now slowly drive your robot (`ros2 run teleop_twist_keyboard teleop_twist_keyboard`) around and observe as new parts of map are added, continue until all places are explored. Final map should look like below:
 
 <p align="center">
-<img width="594" height="570" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/slam_end.png" />
+<img width="594" height="570" alt="image" src="images/slam_end.png" />
 </p>
 * Check how well the laser scans overlap with the generated map. Note that:
 
@@ -209,7 +209,7 @@ limo_localisation/
 A very helpful tool that comes with `slam_toolbox` is the RViz plugin (Panels->Add New Panel->slam_toolbox->SlamToolboxPlugin). There's exposed buttons for the save, serialization and deserialization services to load an old map (pose-graph) to update and refine, or continue mapping. Alternatively, you can use the plugin for saving your maps.
 
 <p align="center">
-<img width="557" height="429" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/rviz_plugin.png" />
+<img width="557" height="429" alt="image" src="images/rviz_plugin.png" />
 </p>
 
 ### Task 3: Changing the `slam_toolbox` parameters:

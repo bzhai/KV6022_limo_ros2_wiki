@@ -133,7 +133,7 @@ ros2 launch limo_localisation limo_map_server.launch.py
 You should see the map similar to:
 
 <p align="center">
-<img width="700" height="500" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/rviz_map.png" />
+<img width="700" height="500" alt="image" src="images/rviz_map.png" />
 </p>
 
 > [!WARNING]
@@ -186,7 +186,7 @@ ros2 launch limo_localisation limo_localisation.launch.py
 This initializes the AMCL algorithm. This can be performed multiple times and AMCL will take a new guess each time, just in case the estimates are poor. 
 
 <p align="center">
-<img width="691" height="510" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/amcl-run.gif" />
+<img width="691" height="510" alt="image" src="images/amcl-run.gif" />
 </p>
 
 You should now see similar to the image above:
@@ -235,7 +235,7 @@ See what happens if the robot is suddenly moved to a completely different locati
 ros2 service call /reinitialize_global_localization std_srvs/srv/Empty
 ``` 
 <p align="center">
-<img width="691" height="305" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/kidnapped-robot.gif" />
+<img width="691" height="305" alt="image" src="images/kidnapped-robot.gif" />
 </p>
 
 ### Task 4: AMCL configuration and Parameter Tuning
@@ -332,5 +332,5 @@ Then from the menu `Plugins → Configuration → Dynamic Reconfigure`.
   * The convergence and accuracy of the pose estimate
 This kind of systematic experimentation is exactly what you'll do in real robotic systems when tuning localisation.
 <p align="center">
-<img width="440" height="330" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/amcl_reconfigure.png" />
+<img width="440" height="330" alt="image" src="images/amcl_reconfigure.png" />
 </p>

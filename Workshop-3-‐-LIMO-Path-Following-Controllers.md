@@ -47,7 +47,7 @@ The gazebo and trajectory_publisher will start publishing and subscribing the fo
 ```
 ros2 launch trajectory_skeleton view_robot.launch.py
 ```
-<img src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/rviz_waypoints.png" width="800">
+<img src="images/rviz_waypoints.png" width="800">
 
 The visualisation will show the output of the robot's self-model relative to its odometry estimation of its original location (`/odom`) as maintained by Gazebo simulaton node and the trajectory waypoint markers (a colourful path of small arrows).
 

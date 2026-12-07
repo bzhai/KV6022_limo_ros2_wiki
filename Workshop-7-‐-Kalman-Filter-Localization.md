@@ -70,14 +70,14 @@ source install/setup.bash
 ros2 topic echo /odom/wheel --field pose.pose.position
 ```
 <p align="center">
-<img width="800" height="400" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/wheel_odom_verify.png" />
+<img width="800" height="400" alt="image" src="images/wheel_odom_verify.png" />
 </p>
 
 ### Preparation 2: Adding noise to sensor measurements (wheel odometry, imu)
 * You will add noise to the odometry data to better reflect real-world scenario as Gazebo provides near-perfect sensory model. Review [noisy_odometry.py](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/Week7_lab/Week7_lab/noisy_odometry.py) node which will add gaussian noise to odometry motion model similar to reflect below uncertainty in motion model explained [here](https://blog.lxsang.me/post/id/16). You will run and experiment with this node in Task 1.
  
 <p align="center">
-<img width="620" height="440" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/odometry_motion%20model.png" />
+<img width="620" height="440" alt="image" src="images/odometry_motion_model.png" />
 </p>
 
 * Inspect IMU sensor model in the LIMO's [gazebo model](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/limo_description/urdf/limo_gazebo.xacro). Search for the `<sensor name="imu_sensor" type="imu">` tag where you will see the `<noise>` tag under the `<orientation>`, `<angular_velocity>` and `<linear_acceleration>` tags. IMU noise is already configured.
@@ -258,7 +258,7 @@ ros2 launch robot_localization ekf.launch.py
 ros2 run rqt_graph rqt_graph
 ```
 <p align="center">
-<img width="900" height="400" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/ekf_rosgraph.png" />
+<img width="900" height="400" alt="image" src="images/ekf_rosgraph.png" />
 </p>
 
 Here, you should observe that `/ekf_filter_node` subscribes `/odom/wheel/noisy`, `/odom/filter` and `/imu` to publish filtered odometry on the `/odom/combined` topic. 
@@ -278,7 +278,7 @@ ros2 run plotjuggler plotjuggler
 * Set Buffer to at least 150 to record more timestamps and click `Start` to begin adding topics for visualization. 
 
 <p align="center">
-<img width="306" height="99" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/juggler.png" />
+<img width="306" height="99" alt="image" src="images/juggler.png" />
 </p>
 
 * You should see the list of topics available as shown in the figure below. Subscribe to the following odometry topics:.
@@ -288,14 +288,14 @@ ros2 run plotjuggler plotjuggler
   * `/odom/laser` - The raw, oodometry data from laser scanner.
 
 <p align="center">
-<img width="700" height="478" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/juggler_topics.png" />
+<img width="700" height="478" alt="image" src="images/juggler_topics.png" />
 </p>
 
 * Create an `XY` plot which can be done by dragging and dropping the topic `x` and `y` values using the `RIGHT MOUSE` button not `LEFT MOUSE`.
    * Drag and drop the topic `/odom/combined`  pose→pose→position→ `x` and `y` onto the plotting area.
 
 <p align="center">
-<img width="800" height="300" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/juggler_xy_plot.png" />
+<img width="800" height="300" alt="image" src="images/juggler_xy_plot.png" />
 </p>
 
    * Repeat this process to add `/odom/perfect` and `/odom/wheel/noisy` and `/odom/laser` for comparison. If you have difficulties please refer to [here](https://facontidavide.github.io/PlotJuggler/visualization_howto/index.html)
@@ -316,7 +316,7 @@ The `rqt_robot_steering` window allows you to control the robot using a graphica
     * Without sharp turns and hitting obstacle, you should observe that the filtered odometry data `/odom/combined` is closer to the ground truth `/odom` than the noisy wheel odometry data `/odom/wheel/noisy`.
 
 <p align="center">
-<img width="900" height="400" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/ekf_plot.png" />
+<img width="900" height="400" alt="image" src="images/ekf_plot.png" />
 </p>
 
 * Make turns and see how EKF filter corrects these discrepancies using fusion of IMU and encoder data to provide a more accurate position tracking. 

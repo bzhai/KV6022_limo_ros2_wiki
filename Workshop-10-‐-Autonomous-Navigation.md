@@ -327,7 +327,7 @@ ros2 launch limo_navigation limo_navigation.launch.py
 If everything is running correctly, in `rviz` it should be possible to view the global costmap topic (`/global_costmap/costmap`) similar to the image below. Note that the specific colour palette comes from selecting `costmap` as the `Color Scheme`. Notice how obstacles got inflated by a safety area which is not traversable by the robot. You can read more about it [here](http://wiki.ros.org/costmap_2d).
 
 <p align="center">
-<img width="771" height="536" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/rviz_costmap.png" />
+<img width="771" height="536" alt="image" src="images/rviz_costmap.png" />
 </p>
 
 > [!WARNING]
@@ -671,7 +671,7 @@ Press the `refresh` arrows button to update the window. Hover over the oval cont
 The `/controller_server` node is similar but provides the `/follow_path/_action` topics, a `/local_plan` and most importantly the `/cmd_vel` velocity commands to the robot.
 
 <p align="center">
-<img width="1173" height="650" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/rosgraph_nav2.png" />
+<img width="1173" height="650" alt="image" src="images/rosgraph_nav2.png" />
 </p>
 
 ### Task 4.1: Setup RViz Configuration
@@ -713,7 +713,7 @@ The base of the arrow indicates the pose position, whereas the arrow indicates t
 The robot should be driving to where your arrow was, whilst publishing the global path and the trajectory the controller is attempting to take.
 
 <p align="center">
-<img width="512" height="210" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/nav2_demo.gif" />
+<img width="512" height="210" alt="image" src="images/nav2_demo.gif" />
 </p>
 
 ### Task 4.3: Send a Goal Pose Manually

@@ -24,7 +24,7 @@ ros2 run rqt_image_view rqt_image_view --ros-args -r image:=/limo_camera/image
 ```
 You can also skip the image topic arguments `ros2 run rqt_image_view rqt_image_view` and select an image topic from the list available through GUI.
 
-<img width="600" height="400" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/rqt_image.png" />
+<img width="600" height="400" alt="image" src="images/rqt_image.png" />
 
 * Measure the frequency of an image topic with `ros2 topic hz <topic_name>` to see how much time image topic is published in a second.
 
@@ -38,7 +38,7 @@ All the source code shown in the demonstration is available [here](https://githu
 
 1. Take the example code fragment [opencv_bridge.py](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/example_codes/opencv_bridge.py) and modify it so you can read from the camera of LIMO robot.
 
-<img width="600" height="200" class="center" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/opencv_bridge_ex.png" />
+<img width="600" height="200" class="center" alt="image" src="images/opencv_bridge_ex.png" />
 
 > [!TIP]
 > * CvBridge: ROS–OpenCV converter between sensor_msgs/Image and numpy arrays.
@@ -48,7 +48,7 @@ All the source code shown in the demonstration is available [here](https://githu
 ### Task 3: Colour detection
 * [colour_contours_detector.py](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/example_codes/colour_contours_detector.py) node demonstrates how to subscribe to LIMO's image topics, perform colour thresholding and object detection. To test the node, run the simulator and try to place the greenery in front of the robot by adjusting the range of the HSV colour filter accordingly. You might move the robot to detect other green objects around. You should see the debug windows visualising the image processing pipeline. The node outputs the detected objects as the `/object_polygon` topic.
 
-<img width="800" height="300" class="center" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/color_detector.png" />
+<img width="800" height="300" class="center" alt="image" src="images/color_detector.png" />
 
 ### Task 4: Object Detection : Feature-based Approach
 
@@ -65,7 +65,7 @@ sudo apt-get install ros-humble-find-object-2d
     * `View` → `Parameters`.
     * Under `Feature2D` → `Detector/Descriptor`, start with ORB. You can later try FAST/SIFT or BRISK and compare.
    
-<img width="800" height="300" class="center" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/find_object.png" />
+<img width="800" height="300" class="center" alt="image" src="images/find_object.png" />
 
 *  Then click `Edit` → `Add object from scene`. Click `Take picture` and drag a rectangle tightly around the object to indicate the object's binding box and confirm by clicking `Next` and `End`. This creates Object #N in the database.
 * (Optional) `File` → `Save objects` (so you can reuse later in headless mode). 
@@ -75,7 +75,7 @@ sudo apt-get install ros-humble-find-object-2d
 * You should immediately see green boxes and keypoints when the object is recognized in subsequent frames.
 * Inspect detections in the `objects` topic `ros2 topic echo /objects` (see [find_object_2d](http://wiki.ros.org/find_object_2d)) and see if you can find the size and location of the object. You will see lines like `id` `x` `y` `w` `h` `...` (and in /objectsStamped, the same info with header/time). These give you the approximate location and size in image pixels. 
 
-<img width="800" height="300" class="center" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/detected_object.png" />
+<img width="800" height="300" class="center" alt="image" src="images/detected_object.png" />
 
 * To test detector robustness on scale and viewpoint changes, move the robot closer/farther or move the object to observe how detector reflects size changes. If detection drops, add another training view by repeating `Add object from scene` from a new viewpoint.
 
@@ -130,8 +130,8 @@ ros2 launch yolo_bringup yolo.launch.py
 ```
 For visualising YOLO detections in RViz2, open RViz2, set Fixed Frame → odom. Add by topic → select `/yolo/dbg_image` to see detected objects with labels. You can also run `ros2 topic echo /yolo/detections` to see the published detection messages.
 
-<img width="300" height="400" class="center" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/rviz_yolo.png" />
+<img width="300" height="400" class="center" alt="image" src="images/rviz_yolo.png" />
 
-<img width="400" height="400" class="center" alt="image" src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/yolo_result.png" />
+<img width="400" height="400" class="center" alt="image" src="images/yolo_result.png" />
 
 Refer to the [yolo_ros](https://github.com/mgonzs13/yolo_ros) repository for further details on published object information `/yolo/detections`.

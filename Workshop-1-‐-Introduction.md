@@ -17,9 +17,9 @@ sudo apt install terminator
 * Open Terminator:
    * Click on the terminal icon from the startup
    * Choose to "Split Horizontally" or "Split Vertically" by right-clicking a terminal window to have multiple terminal windows
-   <img src="https://github.com/bzhai/KV6022_limo_ros2_wiki/blob/master/images/terminator_split.png?raw=true" width="1000">
+   <img src="images/terminator_split.png" width="1000">
 * Try to achieve three terminal windows (1x2, 2x2) that look like so
-<img src="https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/terminator.png" width="1000">
+<img src="images/terminator.png" width="1000">
 
 # 2. Linux Terminal Warm-Up
 Practice essential commands while creating a simple ROS 2 workspace.
@@ -101,7 +101,7 @@ Under the command, you will see messages from the node. There you can see the de
 
 The simulator window should appear, with a random turtle in the center.
 
-![alt](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/turtlesim.png)
+![alt](images/turtlesim.png)
 
 * Use turtlesim
 
@@ -154,7 +154,7 @@ source install/setup.bash
 ros2 launch limo_gazebosim limo_gazebo_diff.launch.py
 ```
 You should see Gazebo driving area world with the LIMO robot:
-![alt](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/wiki_images/gazebo_limo.jpg)
+![alt](images/gazebo_limo.jpg)
 
 
 # 5. Basic ROS 2 operations
