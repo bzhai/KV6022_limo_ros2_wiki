@@ -342,13 +342,13 @@ If everything is running correctly, in `rviz` it should be possible to view the 
 
 ### Task 3: Adding `Controller` (Path Following) from Nav2
 
-The `Controller` plugin generates velocity commands to move the robot along the planned path. We have list of "plugins" to choose from, allowing us flexibility over what controller architecture to use. In fact, you can write your [own controller](https://docs.nav2.org/plugin_tutorials/index.html) and planner! For a full list of \texttt{Controllers} available, visit the `Nav 2 Controller` [documentation](https://docs.nav2.org/plugins/index.html#controllers). 
+The `Controller` plugin generates velocity commands to move the robot along the planned path. We have list of "plugins" to choose from, allowing us flexibility over what controller architecture to use. In fact, you can write your [own controller](https://docs.nav2.org/plugin_tutorials/index.html) and planner! For a full list of **Controllers** available, visit the `Nav 2 Controller` [documentation](https://docs.nav2.org/plugins/index.html#controllers). 
 
 For this workshop, we will use the `Dynamic Window Approach` (`DWB` planner) controller.
 
 These `Controllers` can be tuned or altered to provide the behaviour you desire (e.g. how faithfully should it stick to the global path). It is not possible to exhaustively cover this tuning for every controller here, but most provide a tuning guide of sorts. For generic advice, please take a look at [Nav 2 Tuning Guide](https://docs.nav2.org/tuning/index.html)
 
-### Task 3.1: Writing the Controller Parameter File}
+### Task 3.1: Writing the Controller Parameter File
 The format of the configuration is taken from the [controller documentation](https://docs.nav2.org/configuration/packages/configuring-controller-server.html#configuring-controller-server). It consists of general controller parameters, but controller plugin specific parameters can also be passed. For `DWB` local planner some of these parameters can be [found here](https://docs.nav2.org/configuration/packages/dwb-params/controller.html).
 
 Create a file named `controller.yaml` in the `params` directory. Include the example configuration below:
