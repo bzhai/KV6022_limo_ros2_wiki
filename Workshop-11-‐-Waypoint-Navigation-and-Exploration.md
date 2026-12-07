@@ -9,7 +9,7 @@ In this workshop, you will:
 
 * We can use the navigation stack for waypoint navigation, this can be done through the GUI of RViz or writing a custom node. 
 
-* Let's start with extending [limo_navigation.launch.py](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/launch/limo_navigation.launch.py) that were added earlier in [Workshop 10](https://github.com/kivrakh/KV6022_limo_ros2/wiki/Workshop-10-%E2%80%90-Autonomous-Navigation) with integrating waypoint follower node. Open the launch file and add the following highlighted lines.
+* Let's start with extending [limo_navigation.launch.py](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/launch/limo_navigation.launch.py) that were added earlier in [Workshop 10](https://github.com/bzhai/KV6022_limo_ros2_wiki/blob/master/Workshop-10-%E2%80%90-Autonomous-Navigation.md) with integrating waypoint follower node. Open the launch file and add the following highlighted lines.
 <pre>
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
@@ -110,7 +110,7 @@ def generate_launch_description():
     return ld
 </pre>
 
-* Next, open the [bt_nav.yaml](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/params/bt_nav.yaml) file (used previously for `bt_navigator` and `behavior_server`) and append the `waypoint_follower` parameters.
+* Next, open the [bt_nav.yaml](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/params/bt_nav.yaml) file (used previously for `bt_navigator` and `behavior_server`) and append the `waypoint_follower` parameters.
 <pre>
 bt_navigator:
   ros__parameters:
@@ -218,7 +218,7 @@ rviz2
 
 Now you will use a Python script to send a sequence of waypoints programmatically.
 
-* Inspect the example script [example_waypoint_follower.py](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/KV6022_assessment/KV6022_assessment/example_waypoint_follower.py). This script defines a list of waypoints and sends them to Nav2.
+* Inspect the example script [example_waypoint_follower.py](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/KV6022_assessment/KV6022_assessment/example_waypoint_follower.py). This script defines a list of waypoints and sends them to Nav2.
 
 * **With simulation, localisation and navigation already running** (from Task 1), start the Python waypoint follower in a new terminal:
 ```
@@ -233,7 +233,7 @@ ros2 topic echo /waypoints --field pose.pose.position
 ```
 This lets you see the `x`, `y` positions of each waypoint.
 
-* Now adapt the Python [example_waypoint_follower.py](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/KV6022_assessment/KV6022_assessment/example_waypoint_follower.py) script with the updated list of `PoseStamped` waypoints.
+* Now adapt the Python [example_waypoint_follower.py](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/KV6022_assessment/KV6022_assessment/example_waypoint_follower.py) script with the updated list of `PoseStamped` waypoints.
  
 * Another approach to collecting waypoints is
   * teleoperate the robot (`ros2 run teleop_twist_keyboard teleop_twist_keyboard`) to each location where you want a waypoint and run the following command while the robot is at that location to print the pose/coordinates of robot_pose of `base_link` in the `map` frame at that moment.
@@ -259,7 +259,7 @@ source install/setup.bash
 ```
 
 ### Task 3.1 Configuration of explore node
-As in the previous cases, download [explore_lite parameter configuration](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/params/explore.yaml) file, update to the following parameters  and add it to the `param` folder of your package. This file contains the following parameters:
+As in the previous cases, download [explore_lite parameter configuration](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/params/explore.yaml) file, update to the following parameters  and add it to the `param` folder of your package. This file contains the following parameters:
 
 <pre>
 /**:
@@ -416,7 +416,7 @@ After build and source the workspace. Run simulation environment with world wher
 cd ~/KV6022_limo_ros2/src/limo_gazebosim/worlds
 ros2 launch limo_gazebosim limo_gazebo_diff.launch.py world:=simulation_table.world
 ```
-Then in another terminal run the slam launch (`limo_slam.launch.py`) from [Workshop 9](https://github.com/kivrakh/KV6022_limo_ros2/wiki/Workshop-9-%E2%80%90-Simultaneous-Localisation-and-Mapping-(SLAM)). If it is in `limo_localisation` package, use `limo_localisation` instead `limo_navigation` below:
+Then in another terminal run the slam launch (`limo_slam.launch.py`) from [Workshop 9](https://github.com/bzhai/KV6022_limo_ros2_wiki/blob/master/Workshop-9-%E2%80%90-Simultaneous-Localisation-and-Mapping-(SLAM).md). If it is in `limo_localisation` package, use `limo_localisation` instead `limo_navigation` below:
 ```
 ros2 launch limo_navigation limo_slam.launch.py
 ``` 

@@ -3,7 +3,7 @@ In this lab, you will gain practical experience using an Extended Kalman Filter 
 
 ### Preparation 1: Setting wheel encoder sensor
 You need modify the LIMO robot gazebo configuration to use wheel encoder odometry as the source for odometry information to reflect the motion under noise.
-* Open the LIMO robot gazebo configuration file [limo_diff.gazebo](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/limo_description/urdf/limo_diff/limo_diff.gazebo). In the `libgazebo_ros_diff_drive.so` plugin set the `odometry_source` parameter to `0` to use odometry source using the wheel encoder sensor: 
+* Open the LIMO robot gazebo configuration file [limo_diff.gazebo](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/limo_description/urdf/limo_diff/limo_diff.gazebo). In the `libgazebo_ros_diff_drive.so` plugin set the `odometry_source` parameter to `0` to use odometry source using the wheel encoder sensor: 
 <pre>
 &lt;gazebo&gt;
     &lt;plugin name="four_diff_controller" filename=<mark>"libgazebo_ros_diff_drive.so"</mark>&gt;
@@ -50,7 +50,7 @@ You need modify the LIMO robot gazebo configuration to use wheel encoder odometr
     &lt;/plugin&gt;
 &lt;/gazebo&gt;
 </pre>
-* To set the robot's initial pose (position and orientation) to zero, update the following parameters in [limo_gazebo_diff.launch.py](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/limo_gazebosim/launch/limo_gazebo_diff.launch.py) 
+* To set the robot's initial pose (position and orientation) to zero, update the following parameters in [limo_gazebo_diff.launch.py](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/limo_gazebosim/launch/limo_gazebo_diff.launch.py) 
 <pre>
 spawn_x_val = <mark>'0.0'</mark>
 spawn_y_val = <mark>'0.0'</mark>
@@ -80,7 +80,7 @@ ros2 topic echo /odom/wheel --field pose.pose.position
 <img width="620" height="440" alt="image" src="images/odometry_motion_model.png" />
 </p>
 
-* Inspect IMU sensor model in the LIMO's [gazebo model](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/limo_description/urdf/limo_gazebo.xacro). Search for the `<sensor name="imu_sensor" type="imu">` tag where you will see the `<noise>` tag under the `<orientation>`, `<angular_velocity>` and `<linear_acceleration>` tags. IMU noise is already configured.
+* Inspect IMU sensor model in the LIMO's [gazebo model](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/limo_description/urdf/limo_gazebo.xacro). Search for the `<sensor name="imu_sensor" type="imu">` tag where you will see the `<noise>` tag under the `<orientation>`, `<angular_velocity>` and `<linear_acceleration>` tags. IMU noise is already configured.
 
 ### Preparation 3: Laser-based Odometry Package
 The [laser_scan_matcher](https://wiki.ros.org/laser_scan_matcher) package is operating scan match between consecutive laser scan messages to calculate estimated position of the laser. Thus, it will serve as a laser-based odometry estimator besides the wheel encoder odometry estimation. 

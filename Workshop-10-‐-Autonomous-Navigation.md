@@ -104,7 +104,7 @@ def generate_launch_description():
     return ld
 ```
 
-Download [bt_nav.yaml](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/params/bt_nav.yaml) file (configuration for behaviour tree navigator) into the `params` directory. Then check everything builds as per usual.
+Download [bt_nav.yaml](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/params/bt_nav.yaml) file (configuration for behaviour tree navigator) into the `params` directory. Then check everything builds as per usual.
 
 ```
 colcon build --packages-select limo_navigation
@@ -296,8 +296,8 @@ def generate_launch_description():
 
 ### Task 2.4: Map and Localisation
 
-* Download the [map.yaml](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/maps/map.yaml) and [map.pgm](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/maps/map.pgm) and place them under your package's `maps` folder
-* Download [limo_localisation.launch.py](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/launch/limo_localisation.launch.py) into `limo_navigation/launch/` and update `pkg_name` inside to `limo_navigation`.
+* Download the [map.yaml](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/maps/map.yaml) and [map.pgm](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/maps/map.pgm) and place them under your package's `maps` folder
+* Download [limo_localisation.launch.py](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/launch/limo_localisation.launch.py) into `limo_navigation/launch/` and update `pkg_name` inside to `limo_navigation`.
 * find this line of code: `amcl_config = os.path.join(get_package_share_directory(pkg_name),'params','amcl.yaml')` add the following code below it to make the AMCL to use simulation time clock
 ```
 with open(amcl_config, encoding='utf-8') as config_file:

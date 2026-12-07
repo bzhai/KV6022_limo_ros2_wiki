@@ -8,7 +8,7 @@ By the end of this workshop, you will be able to:
 [comment]: <> (optionally command the robot based on your image processing output)
 
 ### Preparations
-* Pull changes from the [repo](https://github.com/kivrakh/KV6022_limo_ros2) as new files were added while you are in your root workspace of `KV6022_limo_ros2/`:
+* Pull changes from the [repo](https://github.com/bzhai/KV6022_2026_limo_ros2) as new files were added while you are in your root workspace of `KV6022_limo_ros2/`:
 ```
 cd ~/KV6022_limo_ros2/
 git pull origin main
@@ -30,13 +30,13 @@ You can also skip the image topic arguments `ros2 run rqt_image_view rqt_image_v
 
 ### Task 2: Using OpenCV with ROS 2 (CvBridge)
 
-All the source code shown in the demonstration is available [here](https://github.com/kivrakh/KV6022_limo_ros2/tree/main/src/example_codes/example_codes). In particular, have a look at
+All the source code shown in the demonstration is available [here](https://github.com/bzhai/KV6022_2026_limo_ros2/tree/main/src/example_codes/example_codes). In particular, have a look at
 
-* [opencv_intro.py](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/example_codes/opencv_intro.py) which shows you how to load an image in OpenCV without ROS and some processing methods. Also look at the official [OpenCV Python tutorials](https://opencv24-python-tutorials.readthedocs.io/en/latest/py_tutorials/py_tutorials.html) to gain a better understanding. [Image processing tutorials](https://docs.opencv.org/4.x/d7/da8/tutorial_table_of_content_imgproc.html), [colour slicing](https://docs.opencv.org/4.x/da/d97/tutorial_threshold_inRange.html), [finding contours](https://docs.opencv.org/4.x/df/d0d/tutorial_find_contours.html) etc.
-* [opencv_bridge.py](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/example_codes/opencv_bridge.py) showing you how to use [CvBridge](http://wiki.ros.org/cv_bridge/Tutorials/ConvertingBetweenROSImagesAndOpenCVImagesPython) (this website is for ROS1 but the OpenCV parts are the same for ROS2) to read image from a ROS topic.
-* [colour_contours.py](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/example_codes/colour_contours.py) to get an idea about colour slicing (thresholding). Also read about [Changing Colour Spaces](https://opencv24-python-tutorials.readthedocs.io/en/latest/py_tutorials/py_imgproc/py_colorspaces/py_colorspaces.html).
+* [opencv_intro.py](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/example_codes/opencv_intro.py) which shows you how to load an image in OpenCV without ROS and some processing methods. Also look at the official [OpenCV Python tutorials](https://opencv24-python-tutorials.readthedocs.io/en/latest/py_tutorials/py_tutorials.html) to gain a better understanding. [Image processing tutorials](https://docs.opencv.org/4.x/d7/da8/tutorial_table_of_content_imgproc.html), [colour slicing](https://docs.opencv.org/4.x/da/d97/tutorial_threshold_inRange.html), [finding contours](https://docs.opencv.org/4.x/df/d0d/tutorial_find_contours.html) etc.
+* [opencv_bridge.py](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/example_codes/opencv_bridge.py) showing you how to use [CvBridge](http://wiki.ros.org/cv_bridge/Tutorials/ConvertingBetweenROSImagesAndOpenCVImagesPython) (this website is for ROS1 but the OpenCV parts are the same for ROS2) to read image from a ROS topic.
+* [colour_contours.py](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/example_codes/colour_contours.py) to get an idea about colour slicing (thresholding). Also read about [Changing Colour Spaces](https://opencv24-python-tutorials.readthedocs.io/en/latest/py_tutorials/py_imgproc/py_colorspaces/py_colorspaces.html).
 
-1. Take the example code fragment [opencv_bridge.py](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/example_codes/opencv_bridge.py) and modify it so you can read from the camera of LIMO robot.
+1. Take the example code fragment [opencv_bridge.py](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/example_codes/opencv_bridge.py) and modify it so you can read from the camera of LIMO robot.
 
 <img width="600" height="200" class="center" alt="image" src="images/opencv_bridge_ex.png" />
 
@@ -46,7 +46,7 @@ All the source code shown in the demonstration is available [here](https://githu
 > * Contours: Curves joining continuous points along a boundary; useful for blob detection.
 
 ### Task 3: Colour detection
-* [colour_contours_detector.py](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/example_codes/colour_contours_detector.py) node demonstrates how to subscribe to LIMO's image topics, perform colour thresholding and object detection. To test the node, run the simulator and try to place the greenery in front of the robot by adjusting the range of the HSV colour filter accordingly. You might move the robot to detect other green objects around. You should see the debug windows visualising the image processing pipeline. The node outputs the detected objects as the `/object_polygon` topic.
+* [colour_contours_detector.py](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/example_codes/colour_contours_detector.py) node demonstrates how to subscribe to LIMO's image topics, perform colour thresholding and object detection. To test the node, run the simulator and try to place the greenery in front of the robot by adjusting the range of the HSV colour filter accordingly. You might move the robot to detect other green objects around. You should see the debug windows visualising the image processing pipeline. The node outputs the detected objects as the `/object_polygon` topic.
 
 <img width="800" height="300" class="center" alt="image" src="images/color_detector.png" />
 

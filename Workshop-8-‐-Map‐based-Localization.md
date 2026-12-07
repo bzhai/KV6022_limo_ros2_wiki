@@ -81,7 +81,7 @@ source install/setup.bash
 >source install/setup.bash
 > ```
 ### Preparation 2: Occupancy grid map representation
-Maps used for ROS are stored as `.pgm` image files, with an accompanying `.yaml` file. Below is an example of the `.yaml` file for the [map.pgm](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/maps/map.pgm) from the [driving area](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/maps/map.png) used in this workshop.
+Maps used for ROS are stored as `.pgm` image files, with an accompanying `.yaml` file. Below is an example of the `.yaml` file for the [map.pgm](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/maps/map.pgm) from the [driving area](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/maps/map.png) used in this workshop.
 
 > [!NOTE] 🗺️ About the `.pgm` file format
 > * 📛 **Name:** The full name of `.pgm` is **Portable Graymap**.
@@ -103,8 +103,8 @@ free_thresh: 0.25
 
 ### Preparation 3: Publishing a Map with ROS
 * The `map_server` node (provided by the `nav2_map_server` package) needs the filepath to the `.yaml` file as a parameter. The `node_map_server` node publishes the 2D occupancy grid on the `/map` topic.
-* Download the [map.yaml](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/maps/map.yaml) and [map.pgm](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/maps/map.pgm) and place them under your package's `maps` folder
-* Download [limo_map_server.launch.py](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/launch/limo_map_server.launch.py) file and save it to your `launch` folder. 
+* Download the [map.yaml](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/maps/map.yaml) and [map.pgm](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/maps/map.pgm) and place them under your package's `maps` folder
+* Download [limo_map_server.launch.py](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/launch/limo_map_server.launch.py) file and save it to your `launch` folder. 
 
 Inspect and modify it so to load the correct map. In particular:
     * Modify line `14` from pointing at the file `''` to `'maps/map.yaml'`
@@ -145,17 +145,17 @@ You should see the map similar to:
 >   * Launch your `ekf_node` (e.g. from `robot_localization`) so that it:
 >     * publishes the `/odom` topic, and  
 >     * provides the `odom → base_link` transform.
->   * Alternatively, update [limo_diff.gazebo](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/limo_description/urdf/limo_diff/limo_diff.gazebo) with the configuration you created in Week7 so that the odometry and TF tree are consistent.
+>   * Alternatively, update [limo_diff.gazebo](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/limo_description/urdf/limo_diff/limo_diff.gazebo) with the configuration you created in Week7 so that the odometry and TF tree are consistent.
 >
 > * If you have **not** implemented the EKF yet, ignore this warning:
 
 ### Task 1: Running AMCL algorithm on the Map
 AMCL uses a particle filter to estimate the robot pose (`x, y, yaw`) on a known map. For the algorithm to work properly, it must have access to the map (`map`), odometry data (`/odom`) and laser scans (`/scan`).
 With this data, the algorithm of each iteration predicts motion from odometry, compares the appearance of the map with the current laser scans and updates particle weights and resamples (selects only those locations that best match the collected data with the map).
-* Inspect the the provided localization launch file [localisation.launch.py](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/launch/limo_localisation.launch.py) to understand how it works. Download and save it to your `launch` folder. It:
+* Inspect the the provided localization launch file [localisation.launch.py](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/launch/limo_localisation.launch.py) to understand how it works. Download and save it to your `launch` folder. It:
    * runs the `map_server` node, which publishes the map from the `.pgm` and `.yaml` file.
    * runs the `node_lifecycle_manager` to ensure that AMCL will not start without the map being published.
-   * localise it with  [AMCL](http://wiki.ros.org/amcl) `node_amcl` node along with its associated configuration parameter file [amcl.yaml](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/params/amcl.yaml). Download `amcl.yaml` into your `params` folder. 
+   * localise it with  [AMCL](http://wiki.ros.org/amcl) `node_amcl` node along with its associated configuration parameter file [amcl.yaml](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/params/amcl.yaml). Download `amcl.yaml` into your `params` folder. 
 1. For visualising the localization particles, install the nav2 rviz plugins:
 ```
 sudo apt install ros-humble-nav2-rviz-plugins
@@ -249,7 +249,7 @@ AMCL has a lot of parameters that influence how well it performs (proper operati
 * `laser_max_range` - maximum usable range of the laser (e.g. `12.0`)
 * `update_min_d` / `update_min_a` – how far the robot must move (distance/angle) before updating
 
-* These parameters are typically stored in a YAML file, e.g. [amcl.yaml](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/params/amcl.yaml):
+* These parameters are typically stored in a YAML file, e.g. [amcl.yaml](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/params/amcl.yaml):
 <pre>
 amcl:
   ros__parameters:

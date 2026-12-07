@@ -10,7 +10,7 @@ You'll implement them in a given ROS 2 package (`trajectory_skeleton`) containin
 * Publishes to `/cmd_vel`: sends velocity commands to drive the robot to each point in the path.
 
 ### 1. Environment Setup
-* Pull changes from the [repo](https://github.com/kivrakh/KV6022_limo_ros2) and install dependencies while you are in your root workspace of `KV6022_limo_ros2/`:
+* Pull changes from the [repo](https://github.com/bzhai/KV6022_2026_limo_ros2) and install dependencies while you are in your root workspace of `KV6022_limo_ros2/`:
 ```
 git pull origin main
 sudo apt install ros-humble-tf-transformations

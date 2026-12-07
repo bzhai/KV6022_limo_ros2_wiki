@@ -23,7 +23,7 @@ To run this node it is necessary to set parameters. There are many parameters pr
 * `max_laser_range` - the maximum usable range of the laser, in our case it will be 12.0 meters
 * `mode` - mapping or localization mode for performance optimizations in the Ceres problem creation
 
-We will use a prepared below configuration file [slam.yaml](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/params/slam.yaml). If you completed [Week 8 workshop](https://github.com/kivrakh/KV6022_limo_ros2/wiki/Workshop-8-%E2%80%90-Map%E2%80%90based-Localization), you can continue using same package (`limo_localisation`) and add `slam.yaml` to `limo_localisation/params/` folder. If you have not completed Week 8, please refer back to that workshop first and create the `limo_localisation` package, then return here and add `slam.yaml` to its `params` folder.
+We will use a prepared below configuration file [slam.yaml](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/params/slam.yaml). If you completed [Week 8 workshop](https://github.com/bzhai/KV6022_limo_ros2_wiki/blob/master/Workshop-8-%E2%80%90-Map%E2%80%90based-Localization.md), you can continue using same package (`limo_localisation`) and add `slam.yaml` to `limo_localisation/params/` folder. If you have not completed Week 8, please refer back to that workshop first and create the `limo_localisation` package, then return here and add `slam.yaml` to its `params` folder.
 <pre>
 slam:
   ros__parameters:

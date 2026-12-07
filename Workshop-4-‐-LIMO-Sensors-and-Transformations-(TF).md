@@ -5,7 +5,7 @@ The objectives of this workshop are
 * Extend it to a simple obstacle-avoidance controller.
 
 ### 1. Get to know LIMO sensors
-* Pull changes from the [repo](https://github.com/kivrakh/KV6022_limo_ros2) while you are in your root workspace of `KV6022_limo_ros2/`:
+* Pull changes from the [repo](https://github.com/bzhai/KV6022_2026_limo_ros2) while you are in your root workspace of `KV6022_limo_ros2/`:
 ```
 git pull origin main
 ```
@@ -57,7 +57,7 @@ sudo apt update && sudo apt install ros-humble-rqt-tf-tree
 
 ![LIMO frames](images/frames.png)
 
-* Work out to display the position of the robot's laser (which frame does it have?) in global (`/odom`) coordinates you may either implement Python code following the [TranformListener example](https://docs.ros.org/en/humble/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Listener-Py.html) or the given [tf_listener.py](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/example_codes/tf_listener.py), or figure out how to use a command-line tool: `ros2 run tf2_ros tf2_echo`. 
+* Work out to display the position of the robot's laser (which frame does it have?) in global (`/odom`) coordinates you may either implement Python code following the [TranformListener example](https://docs.ros.org/en/humble/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Listener-Py.html) or the given [tf_listener.py](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/example_codes/tf_listener.py), or figure out how to use a command-line tool: `ros2 run tf2_ros tf2_echo`. 
 Here we give an exmaple based on the command-line tool:
 `ros2 run tf2_ros tf2_echo odom laser_link`. The first frame is the one you want the answer expressed in, the second is the thing whose pose you're asking about. That gives you the position and orientation of the laser frame in `/odom` coordinates, updated continuously (default 1 Hz). The robot or simulator has to be running, otherwise there's no tf data and it will just warn about the frames not existing.
 ```
@@ -80,7 +80,7 @@ Watch x, y and yaw change as you move while z stays put. That's your ground trut
 ---
 
 
-* TF lets you transform a point measured in one frame to another. Here, we take the closest laser point (in `laser_link`) and transform it into `odom`, then publish a marker in `odom` frame. In order to that you will complete the Python node provided and your code would go in part of the file [closest_lidar_point.py](https://github.com/kivrakh/KV6022_limo_ros2/blob/main/src/example_codes/example_codes/closest_lidar_point.py) where it says `START WRITING YOUR CODE HERE`. Some useful pointers:
+* TF lets you transform a point measured in one frame to another. Here, we take the closest laser point (in `laser_link`) and transform it into `odom`, then publish a marker in `odom` frame. In order to that you will complete the Python node provided and your code would go in part of the file [closest_lidar_point.py](https://github.com/bzhai/KV6022_2026_limo_ros2/blob/main/src/example_codes/example_codes/closest_lidar_point.py) where it says `START WRITING YOUR CODE HERE`. Some useful pointers:
 <img src="images/laser_ranges.png" width="400">
 
    * `LaserScan.ranges[i]` or the points in the [LaserScan](http://docs.ros.org/melodic/api/sensor_msgs/html/msg/LaserScan.html) message are stored in polar coordinates in a compressed way to save space. You'll need to loop through the ranges array, calculating the angle for that specific point using the equation:
